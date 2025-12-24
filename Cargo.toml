@@ -1,0 +1,11 @@
+[workspace]
+resolver = "3"
+members = []
+
+[workspace.package]
+authors = ["Patrick Winters <19wintersp@gmail.com>"]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+repository = "https://github.com/19wintersp/redpoint"
+rust-version = "1.91"
