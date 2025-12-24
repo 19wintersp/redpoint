@@ -21,6 +21,8 @@ pub mod sql_types {
     #[diesel(postgres_type(name = "distance"))]
     pub struct Distance;
 
+    pub use postgis_diesel::sql_types::Geometry;
+
     #[derive(diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "militarystatus"))]
     pub struct Militarystatus;
@@ -71,6 +73,7 @@ diesel::table! {
     use super::sql_types::Aerodrometype;
     use super::sql_types::Militarystatus;
     use super::sql_types::Distance;
+    use super::sql_types::Geometry;
 
     aerodrome (id) {
         id -> Uuid,
@@ -96,6 +99,7 @@ diesel::table! {
     use super::sql_types::Militarystatus;
     use super::sql_types::Altitude;
     use super::sql_types::Airspaceclass;
+    use super::sql_types::Geometry;
 
     airspace (id) {
         id -> Uuid,
@@ -118,6 +122,7 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use super::sql_types::Geometry;
 
     fir (designator) {
         #[max_length = 4]
@@ -153,6 +158,7 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use super::sql_types::Geometry;
 
     instrumentpoint (id) {
         id -> Uuid,
@@ -171,6 +177,7 @@ diesel::table! {
     use diesel::sql_types::*;
     use super::sql_types::Navaidtype;
     use super::sql_types::Distance;
+    use super::sql_types::Geometry;
 
     navaid (id) {
         id -> Uuid,
@@ -197,6 +204,7 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use super::sql_types::Geometry;
 
     notam (issuer, number) {
         #[max_length = 4]
@@ -283,6 +291,7 @@ diesel::table! {
 diesel::table! {
     use diesel::sql_types::*;
     use super::sql_types::Transitiontype;
+    use super::sql_types::Geometry;
 
     proceduretransition (id) {
         id -> Uuid,
@@ -315,6 +324,7 @@ diesel::table! {
 diesel::table! {
     use diesel::sql_types::*;
     use super::sql_types::Altitude;
+    use super::sql_types::Geometry;
 
     routesegment (id) {
         id -> Uuid,
@@ -335,6 +345,7 @@ diesel::table! {
 diesel::table! {
     use diesel::sql_types::*;
     use super::sql_types::Distance;
+    use super::sql_types::Geometry;
 
     runway (id) {
         id -> Uuid,
@@ -395,7 +406,8 @@ diesel::table! {
 diesel::table! {
     source (id) {
         id -> Uuid,
-        source -> Text,
+        #[sql_name = "source"]
+        description -> Text,
         created -> Nullable<Timestamp>,
     }
 }
@@ -421,6 +433,7 @@ diesel::table! {
 diesel::table! {
     use diesel::sql_types::*;
     use super::sql_types::Visualpointtype;
+    use super::sql_types::Geometry;
 
     visualpoint (id) {
         id -> Uuid,
