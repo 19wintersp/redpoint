@@ -1,0 +1,6 @@
+[migrations_directory]
+dir = "database/migrations/"
+
+[print_schema]
+file = "database/schema/schema.rs"
+patch_file = "database/schema/schema.patch"
