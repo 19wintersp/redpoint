@@ -1,79 +1,77 @@
 // @generated automatically by Diesel CLI.
 
 pub mod sql_types {
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "aerodrometype"))]
     pub struct Aerodrometype;
 
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "airspaceclass"))]
     pub struct Airspaceclass;
 
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "airspacetype"))]
     pub struct Airspacetype;
 
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "altitude"))]
     pub struct Altitude;
 
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "distance"))]
     pub struct Distance;
 
-    pub use postgis_diesel::sql_types::Geometry;
-
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "militarystatus"))]
     pub struct Militarystatus;
 
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "navaidtype"))]
     pub struct Navaidtype;
 
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "proceduretype"))]
     pub struct Proceduretype;
 
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "radiochanneltype"))]
     pub struct Radiochanneltype;
 
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "routetype"))]
     pub struct Routetype;
 
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "servicetype"))]
     pub struct Servicetype;
 
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "speed"))]
     pub struct Speed;
 
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "transitiontype"))]
     pub struct Transitiontype;
 
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "turndirection"))]
     pub struct Turndirection;
 
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "unittype"))]
     pub struct Unittype;
 
-    #[derive(diesel::sql_types::SqlType)]
+    #[derive(Clone, Copy, diesel::query_builder::QueryId, diesel::sql_types::SqlType)]
     #[diesel(postgres_type(name = "visualpointtype"))]
     pub struct Visualpointtype;
 }
 
 diesel::table! {
     use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Aerodrometype;
     use super::sql_types::Militarystatus;
     use super::sql_types::Distance;
-    use super::sql_types::Geometry;
 
     aerodrome (id) {
         id -> Uuid,
@@ -95,11 +93,11 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Airspacetype;
     use super::sql_types::Militarystatus;
     use super::sql_types::Altitude;
     use super::sql_types::Airspaceclass;
-    use super::sql_types::Geometry;
 
     airspace (id) {
         id -> Uuid,
@@ -122,7 +120,7 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
-    use super::sql_types::Geometry;
+    use postgis_diesel::sql_types::Geometry;
 
     fir (designator) {
         #[max_length = 4]
@@ -136,6 +134,7 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Turndirection;
     use super::sql_types::Distance;
     use super::sql_types::Altitude;
@@ -158,7 +157,7 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
-    use super::sql_types::Geometry;
+    use postgis_diesel::sql_types::Geometry;
 
     instrumentpoint (id) {
         id -> Uuid,
@@ -175,9 +174,9 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Navaidtype;
     use super::sql_types::Distance;
-    use super::sql_types::Geometry;
 
     navaid (id) {
         id -> Uuid,
@@ -193,6 +192,9 @@ diesel::table! {
 }
 
 diesel::table! {
+    use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
+
     navaidsystem (id) {
         id -> Uuid,
         #[max_length = 4]
@@ -204,7 +206,7 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
-    use super::sql_types::Geometry;
+    use postgis_diesel::sql_types::Geometry;
 
     notam (issuer, number) {
         #[max_length = 4]
@@ -222,6 +224,9 @@ diesel::table! {
 }
 
 diesel::table! {
+    use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
+
     notamsource (id) {
         id -> Uuid,
         #[max_length = 4]
@@ -232,6 +237,7 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Distance;
 
     obstacle (id) {
@@ -248,6 +254,7 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Altitude;
 
     preferredroute (id) {
@@ -266,6 +273,7 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Proceduretype;
 
     procedure (id) {
@@ -282,6 +290,9 @@ diesel::table! {
 }
 
 diesel::table! {
+    use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
+
     procedurerunway (procedure, runway) {
         procedure -> Uuid,
         runway -> Uuid,
@@ -290,8 +301,8 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Transitiontype;
-    use super::sql_types::Geometry;
 
     proceduretransition (id) {
         id -> Uuid,
@@ -307,6 +318,7 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Routetype;
     use super::sql_types::Militarystatus;
 
@@ -323,8 +335,8 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Altitude;
-    use super::sql_types::Geometry;
 
     routesegment (id) {
         id -> Uuid,
@@ -344,8 +356,8 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Distance;
-    use super::sql_types::Geometry;
 
     runway (id) {
         id -> Uuid,
@@ -362,6 +374,7 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Servicetype;
 
     service (id) {
@@ -376,6 +389,9 @@ diesel::table! {
 }
 
 diesel::table! {
+    use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
+
     serviceaerodrome (service, aerodrome) {
         service -> Uuid,
         aerodrome -> Uuid,
@@ -383,6 +399,9 @@ diesel::table! {
 }
 
 diesel::table! {
+    use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
+
     serviceairspace (service, airspace) {
         service -> Uuid,
         airspace -> Uuid,
@@ -391,6 +410,7 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Radiochanneltype;
 
     serviceradiochannel (id) {
@@ -404,6 +424,9 @@ diesel::table! {
 }
 
 diesel::table! {
+    use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
+
     source (id) {
         id -> Uuid,
         #[sql_name = "source"]
@@ -414,6 +437,7 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Unittype;
     use super::sql_types::Militarystatus;
 
@@ -432,8 +456,8 @@ diesel::table! {
 
 diesel::table! {
     use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Visualpointtype;
-    use super::sql_types::Geometry;
 
     visualpoint (id) {
         id -> Uuid,

@@ -1,25 +1,8 @@
-@@ -18,15 +18,13 @@
-     pub struct Altitude;
- 
-     #[derive(diesel::sql_types::SqlType)]
-     #[diesel(postgres_type(name = "distance"))]
-     pub struct Distance;
- 
--    #[derive(diesel::sql_types::SqlType)]
--    #[diesel(postgres_type(name = "geometry"))]
--    pub struct Geometry;
-+    pub use postgis_diesel::sql_types::Geometry;
- 
-     #[derive(diesel::sql_types::SqlType)]
-     #[diesel(postgres_type(name = "militarystatus"))]
-     pub struct Militarystatus;
- 
-     #[derive(diesel::sql_types::SqlType)]
-@@ -405,31 +403,19 @@
-     }
- }
- 
+@@ -426,13 +426,14 @@
  diesel::table! {
+     use diesel::sql_types::*;
+     use postgis_diesel::sql_types::Geometry;
+ 
      source (id) {
          id -> Uuid,
 -        source -> Text,
@@ -30,33 +13,4 @@
  }
  
  diesel::table! {
--    spatial_ref_sys (srid) {
--        srid -> Int4,
--        #[max_length = 256]
--        auth_name -> Nullable<Varchar>,
--        auth_srid -> Nullable<Int4>,
--        #[max_length = 2048]
--        srtext -> Nullable<Varchar>,
--        #[max_length = 2048]
--        proj4text -> Nullable<Varchar>,
--    }
--}
--
--diesel::table! {
      use diesel::sql_types::*;
-     use super::sql_types::Unittype;
-     use super::sql_types::Militarystatus;
- 
-     unit (id) {
-         id -> Uuid,
-@@ -514,10 +500,9 @@
-     runway,
-     service,
-     serviceaerodrome,
-     serviceairspace,
-     serviceradiochannel,
-     source,
--    spatial_ref_sys,
-     unit,
-     visualpoint,
- );
