@@ -9,5 +9,15 @@ repository.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-diesel.workspace = true
+diesel-derive-composite.workspace = true
 postgis_diesel.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dependencies.diesel]
+workspace = true
+features = ["postgres_backend", "uuid"]
+
+[dependencies.diesel-async]
+workspace = true
+features = ["postgres"]
