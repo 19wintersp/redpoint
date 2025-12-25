@@ -161,7 +161,7 @@ diesel::table! {
 
     instrumentpoint (id) {
         id -> Uuid,
-        #[max_length = 4]
+        #[max_length = 5]
         designator -> Varchar,
         designated -> Bool,
         aerodrome -> Nullable<Uuid>,
@@ -249,6 +249,9 @@ diesel::table! {
         multiple -> Nullable<Bool>,
         elevation -> Nullable<Distance>,
         source -> Nullable<Uuid>,
+        #[max_length = 32]
+        designator -> Nullable<Varchar>,
+        location -> Geometry,
     }
 }
 
