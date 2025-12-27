@@ -1,6 +1,6 @@
 use crate::Connection;
 use crate::model::{Distance, Source};
-use crate::schema::{navaid, navaidsystem, sql_types};
+use crate::schema::{navaid, navaidsystem, navaidsystemcomponent, sql_types};
 
 use diesel::deserialize::FromSqlRow;
 use diesel::expression::AsExpression;
@@ -53,6 +53,7 @@ pub struct NavaidSystem {
 	pub id: Uuid,
 	pub designator: String,
 	pub name: Option<String>,
+	pub location: Option<Point>,
 	pub source: Option<Uuid>,
 }
 
@@ -62,6 +63,7 @@ pub struct NewNavaidSystem<'a> {
 	pub id: Option<Uuid>,
 	pub designator: &'a str,
 	pub name: Option<&'a str>,
+	pub location: Option<Point>,
 	pub source: Option<Uuid>,
 }
 
@@ -84,18 +86,19 @@ impl NewNavaidSystem<'_> {
 )]
 #[diesel(
 	table_name = navaid,
-	belongs_to(NavaidSystem, foreign_key = system),
+	belongs_to(Source, foreign_key = source),
 	check_for_backend(Pg),
 )]
 pub struct Navaid {
 	pub id: Uuid,
 	#[diesel(column_name = "type_")]
 	pub kind: NavaidType,
-	pub system: Uuid,
 	pub channel: Option<String>,
 	pub angle: Option<f32>,
 	pub distance: Option<Distance>,
 	pub location: Point,
+	pub designator: Option<String>,
+	pub source: Option<Uuid>,
 }
 
 #[derive(Clone, Debug, Insertable, AsChangeset)]
@@ -104,11 +107,12 @@ pub struct NewNavaid<'a> {
 	pub id: Option<Uuid>,
 	#[diesel(column_name = "type_")]
 	pub kind: NavaidType,
-	pub system: Uuid,
 	pub channel: Option<&'a str>,
 	pub angle: Option<f32>,
 	pub distance: Option<Distance>,
 	pub location: Point,
+	pub designator: Option<&'a str>,
+	pub source: Option<Uuid>,
 }
 
 impl NewNavaid<'_> {
@@ -117,6 +121,40 @@ impl NewNavaid<'_> {
 		diesel::insert_into(navaid::table)
 			.values(self)
 			.returning(Navaid::as_returning())
+			.get_result(&mut conn)
+			.await
+	}
+}
+
+#[derive(
+	Clone,
+	Copy,
+	Debug,
+	PartialEq,
+	Identifiable,
+	Queryable,
+	Selectable,
+	Associations,
+	Insertable,
+)]
+#[diesel(
+	table_name = navaidsystemcomponent,
+	belongs_to(NavaidSystem, foreign_key = system),
+	belongs_to(Navaid, foreign_key = navaid),
+	primary_key(system, navaid),
+	check_for_backend(Pg),
+)]
+pub struct NavaidSystemComponent {
+	pub system: Uuid,
+	pub navaid: Uuid,
+}
+
+impl NavaidSystemComponent {
+	#[instrument(skip(conn))]
+	pub async fn insert(&self, mut conn: &Connection) -> QueryResult<Self> {
+		diesel::insert_into(navaidsystemcomponent::table)
+			.values(self)
+			.returning(Self::as_returning())
 			.get_result(&mut conn)
 			.await
 	}

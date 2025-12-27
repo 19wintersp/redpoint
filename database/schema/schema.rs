@@ -182,12 +182,14 @@ diesel::table! {
         id -> Uuid,
         #[sql_name = "type"]
         type_ -> Navaidtype,
-        system -> Uuid,
         #[max_length = 8]
         channel -> Nullable<Varchar>,
         angle -> Nullable<Float4>,
         distance -> Nullable<Distance>,
         location -> Geometry,
+        #[max_length = 4]
+        designator -> Nullable<Varchar>,
+        source -> Nullable<Uuid>,
     }
 }
 
@@ -201,6 +203,17 @@ diesel::table! {
         designator -> Varchar,
         name -> Nullable<Text>,
         source -> Nullable<Uuid>,
+        location -> Nullable<Geometry>,
+    }
+}
+
+diesel::table! {
+    use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
+
+    navaidsystemcomponent (system, navaid) {
+        system -> Uuid,
+        navaid -> Uuid,
     }
 }
 
@@ -482,8 +495,10 @@ diesel::joinable!(instrumentpoint -> aerodrome (aerodrome));
 diesel::joinable!(instrumentpoint -> navaidsystem (navaid));
 diesel::joinable!(instrumentpoint -> runway (threshold));
 diesel::joinable!(instrumentpoint -> source (source));
-diesel::joinable!(navaid -> navaidsystem (system));
+diesel::joinable!(navaid -> source (source));
 diesel::joinable!(navaidsystem -> source (source));
+diesel::joinable!(navaidsystemcomponent -> navaid (navaid));
+diesel::joinable!(navaidsystemcomponent -> navaidsystem (system));
 diesel::joinable!(notam -> notamsource (source));
 diesel::joinable!(obstacle -> source (source));
 diesel::joinable!(preferredroute -> source (source));
@@ -515,6 +530,7 @@ diesel::allow_tables_to_appear_in_same_query!(
     instrumentpoint,
     navaid,
     navaidsystem,
+    navaidsystemcomponent,
     notam,
     notamsource,
     obstacle,
