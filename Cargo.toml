@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/data/"]
+members = ["crates/data/", "crates/xsd/"]
 
 [workspace.package]
 authors = ["Patrick Winters <19wintersp@gmail.com>"]
@@ -11,10 +11,13 @@ repository = "https://github.com/19wintersp/redpoint"
 rust-version = "1.91"
 
 [workspace.dependencies]
-redpoint-data = { path = "crates/data/" }
+redpoint-data.path = "crates/data/"
+redpoint-xsd.path = "crates/xsd/"
 diesel = "2.3"
 diesel-async = "0.7"
 diesel-derive-composite = "0.1"
 postgis_diesel = "3.1"
+quick-xml = "0.38"
+thiserror = "2.0"
 tracing = "0.1"
 uuid = "1.19"
