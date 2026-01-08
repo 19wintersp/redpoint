@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/data/", "crates/xsd/"]
+members = ["crates/data/", "crates/xsd/", "crates/xsd-build/"]
 
 [workspace.package]
 authors = ["Patrick Winters <19wintersp@gmail.com>"]
@@ -13,11 +13,19 @@ rust-version = "1.91"
 [workspace.dependencies]
 redpoint-data.path = "crates/data/"
 redpoint-xsd.path = "crates/xsd/"
+redpoint-xsd-build.path = "crates/xsd-build/"
+anyhow = "1.0"
 diesel = "2.3"
 diesel-async = "0.7"
 diesel-derive-composite = "0.1"
+heck = "0.5"
 postgis_diesel = "3.1"
+prettyplease = "0.2"
+proc-macro2 = "1.0"
 quick-xml = "0.38"
+quote = "1.0"
+serde = "1.0"
+syn = "2.0"
 thiserror = "2.0"
 tracing = "0.1"
 uuid = "1.19"
