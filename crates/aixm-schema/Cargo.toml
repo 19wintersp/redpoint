@@ -1,0 +1,15 @@
+[package]
+name = "redpoint-aixm-schema"
+version = "0.1.0"
+license.workspace = true
+authors.workspace = true
+edition.workspace = true
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+redpoint-xsd.workspace = true
+
+[build-dependencies]
+redpoint-xsd-build.workspace = true

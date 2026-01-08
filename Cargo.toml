@@ -1,6 +1,8 @@
 [workspace]
 resolver = "3"
-members = ["crates/data/", "crates/xsd/", "crates/xsd-build/"]
+members = [
+	"crates/aixm-schema/", "crates/data/", "crates/xsd/", "crates/xsd-build/",
+]
 
 [workspace.package]
 authors = ["Patrick Winters <19wintersp@gmail.com>"]
@@ -11,6 +13,7 @@ repository = "https://github.com/19wintersp/redpoint"
 rust-version = "1.91"
 
 [workspace.dependencies]
+redpoint-aixm-schema.path = "crates/aixm-schema/"
 redpoint-data.path = "crates/data/"
 redpoint-xsd.path = "crates/xsd/"
 redpoint-xsd-build.path = "crates/xsd-build/"
