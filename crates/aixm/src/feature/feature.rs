@@ -91,6 +91,7 @@ dispatch! {
 		Runway,
 		RunwayCentrelinePoint,
 		RunwayDirection,
+		VerticalStructure,
 	]
 
 	impl Id for AbstractAixmFeature {

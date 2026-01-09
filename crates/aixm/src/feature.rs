@@ -15,6 +15,7 @@ mod geometry;
 mod hold;
 mod military;
 mod navaid;
+mod obstacle;
 mod point;
 mod procedure;
 mod route;
