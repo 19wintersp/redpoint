@@ -1,0 +1,41 @@
+[package]
+name = "redpoint-meteo"
+version = "0.1.0"
+license.workspace = true
+authors.workspace = true
+edition.workspace = true
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+redpoint-data.workspace = true
+anyhow.workspace = true
+diesel.workspace = true
+diesel-async.workspace = true
+postgis_diesel.workspace = true
+tracing.workspace = true
+
+[dependencies.quick-xml]
+workspace = true
+features = ["serialize"]
+
+[dependencies.reqwest]
+workspace = true
+features = ["brotli"]
+
+[dependencies.serde]
+workspace = true
+features = ["derive"]
+
+[dependencies.serde_json]
+workspace = true
+features = ["raw_value"]
+
+[dependencies.time]
+workspace = true
+features = ["parsing"]
+
+[dependencies.tokio]
+workspace = true
+features = ["macros"]

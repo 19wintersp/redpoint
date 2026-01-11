@@ -4,6 +4,7 @@ members = [
 	"crates/aixm/",
 	"crates/aixm-schema/",
 	"crates/data/",
+	"crates/meteo",
 	"crates/xsd/",
 	"crates/xsd-build/",
 ]
@@ -20,6 +21,7 @@ rust-version = "1.91"
 redpoint-aixm.path = "crates/aixm/"
 redpoint-aixm-schema.path = "crates/aixm-schema/"
 redpoint-data.path = "crates/data/"
+redpoint-meteo.path = "crates/meteo"
 redpoint-xsd.path = "crates/xsd/"
 redpoint-xsd-build.path = "crates/xsd-build/"
 anyhow = "1.0"
@@ -32,9 +34,12 @@ prettyplease = "0.2"
 proc-macro2 = "1.0"
 quick-xml = "0.38"
 quote = "1.0"
+reqwest = "0.13"
 serde = "1.0"
+serde_json = "1.0"
 syn = "2.0"
 thiserror = "2.0"
+time = "0.3"
 tokio = "1.49"
 tracing = "0.1"
 uuid = "1.19"
