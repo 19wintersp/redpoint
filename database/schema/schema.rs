@@ -175,6 +175,18 @@ diesel::table! {
 diesel::table! {
     use diesel::sql_types::*;
     use postgis_diesel::sql_types::Geometry;
+
+    metar (station) {
+        #[max_length = 4]
+        station -> Bpchar,
+        raw -> Text,
+        observed -> Nullable<Timestamp>,
+    }
+}
+
+diesel::table! {
+    use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
     use super::sql_types::Navaidtype;
     use super::sql_types::Distance;
 
@@ -443,11 +455,43 @@ diesel::table! {
     use diesel::sql_types::*;
     use postgis_diesel::sql_types::Geometry;
 
+    sigmet (fir, series) {
+        #[max_length = 4]
+        fir -> Bpchar,
+        #[max_length = 4]
+        series -> Varchar,
+        raw -> Text,
+        #[max_length = 16]
+        hazard -> Varchar,
+        geometry -> Geometry,
+        valid_from -> Nullable<Timestamp>,
+        valid_to -> Nullable<Timestamp>,
+    }
+}
+
+diesel::table! {
+    use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
+
     source (id) {
         id -> Uuid,
         #[sql_name = "source"]
         description -> Text,
         created -> Nullable<Timestamp>,
+    }
+}
+
+diesel::table! {
+    use diesel::sql_types::*;
+    use postgis_diesel::sql_types::Geometry;
+
+    taf (station) {
+        #[max_length = 4]
+        station -> Bpchar,
+        raw -> Text,
+        issued -> Nullable<Timestamp>,
+        valid_from -> Nullable<Timestamp>,
+        valid_to -> Nullable<Timestamp>,
     }
 }
 
@@ -528,6 +572,7 @@ diesel::allow_tables_to_appear_in_same_query!(
     fir,
     hold,
     instrumentpoint,
+    metar,
     navaid,
     navaidsystem,
     navaidsystemcomponent,
@@ -545,7 +590,9 @@ diesel::allow_tables_to_appear_in_same_query!(
     serviceaerodrome,
     serviceairspace,
     serviceradiochannel,
+    sigmet,
     source,
+    taf,
     unit,
     visualpoint,
 );
