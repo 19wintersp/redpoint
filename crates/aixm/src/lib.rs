@@ -1,6 +1,8 @@
 mod context;
 mod feature;
 
+use std::borrow::Cow;
+
 use anyhow::Error;
 use context::{Context, InsertionContext};
 use feature::{AbstractFeature, Dependency, Feature, Id};
@@ -47,8 +49,8 @@ impl<'a> Message<'a> {
 impl Importer for Message<'_> {
 	type Error = Error;
 
-	fn description(&self) -> &str {
-		self.title
+	fn description(&self) -> Cow<'_, str> {
+		Cow::Borrowed(self.title)
 	}
 
 	fn import(

@@ -1,15 +1,17 @@
 pub mod model;
 pub mod schema;
 
-use diesel::QueryResult;
+use std::borrow::Cow;
+
+use diesel::result::Error;
 pub use diesel_async::AsyncPgConnection as Connection;
 use model::Source;
 use uuid::Uuid;
 
 pub trait Importer: Send {
-	type Error;
+	type Error: From<Error>;
 
-	fn description(&self) -> &str;
+	fn description(&self) -> Cow<'_, str>;
 	fn import(
 		self,
 		conn: &mut Connection,
@@ -22,7 +24,7 @@ pub async fn import<I: Importer>(
 	importer: I,
 	meta: Option<&str>,
 	conn: &mut Connection,
-) -> QueryResult<Result<Uuid, I::Error>> {
+) -> Result<Uuid, I::Error> {
 	conn
 		.build_transaction()
 		.run(|conn| {
@@ -33,10 +35,10 @@ pub async fn import<I: Importer>(
 						let description = format!("{description} ({meta})");
 						Source::insert_new(&description, conn).await
 					},
-					None => Source::insert_new(description, conn).await,
+					None => Source::insert_new(&description, conn).await,
 				}?;
 
-				Ok(importer.import(conn, source.id).await.map(|_| source.id))
+				importer.import(conn, source.id).await.map(|_| source.id)
 			})
 		})
 		.await
