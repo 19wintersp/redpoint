@@ -43,3 +43,24 @@ pub async fn import<I: Importer>(
 		})
 		.await
 }
+
+#[cfg(feature = "diesel_migrations")]
+mod migrations {
+	use diesel::migration::Result as MigrationResult;
+	use diesel::pg::Pg;
+	use diesel_migrations::{
+		EmbeddedMigrations, MigrationHarness, embed_migrations,
+	};
+
+	const MIGRATIONS: EmbeddedMigrations =
+		embed_migrations!("../../database/migrations/");
+
+	pub fn migrate(conn: &mut impl MigrationHarness<Pg>) -> MigrationResult<()> {
+		conn.run_pending_migrations(MIGRATIONS)?;
+
+		Ok(())
+	}
+}
+
+#[cfg(feature = "diesel_migrations")]
+pub use migrations::*;

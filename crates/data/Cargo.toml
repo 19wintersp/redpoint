@@ -21,3 +21,7 @@ features = ["postgres_backend", "uuid"]
 [dependencies.diesel-async]
 workspace = true
 features = ["postgres"]
+
+[dependencies.diesel_migrations]
+workspace = true
+optional = true
