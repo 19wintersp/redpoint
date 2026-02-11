@@ -17,7 +17,7 @@ create function DistanceToSi(Distance) returns real as $$
 			('ft', 0.3048),
 			('m',  1),
 			('nm', 1852),
-			('sm', 1609.34)
+			('sm', 1609.344)
 		)
 		as t (unit, metres)
 		where unit::DistanceUnit = $1.unit;
