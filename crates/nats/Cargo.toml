@@ -1,0 +1,24 @@
+[package]
+name = "redpoint-nats"
+version = "0.1.0"
+license.workspace = true
+authors.workspace = true
+edition.workspace = true
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+redpoint-data.workspace = true
+anyhow.workspace = true
+calamine.workspace = true
+csv-core.workspace = true
+diesel.workspace = true
+diesel-async.workspace = true
+postgis_diesel.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dependencies.tokio]
+workspace = true
+features = ["rt"]
