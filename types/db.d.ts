@@ -14,4 +14,18 @@ export type DistanceUnit = "ft" | "m" | "nm" | "sm";
 
 export type MilitaryStatus = "military" | "joint" | "other";
 
+export type NavaidType = "dme" | "glidepath" | "localiser" | "marker" | "ndb" | "tacan" | "vor" | "other";
+
+export type ProcedureType = "approach" | "arrival" | "departure";
+
+export type RouteType = "ats" | "nat" | "other";
+
+export type Speed = { value: number, unit: SpeedUnit, };
+
+export type SpeedUnit = "knot" | "mach";
+
+export type TurnDirection = "left" | "right" | "other";
+
 export type VerticalDatum = "sfc" | "msl" | "w84" | "std";
+
+export type VisualPointType = "vrp" | "light" | "other";

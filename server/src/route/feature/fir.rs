@@ -18,7 +18,6 @@ pub fn route(app: &mut ServiceConfig) {
 #[derive(Serialize, TS)]
 #[ts(export, export_to = "api.d.ts", rename = "Fir")]
 struct ApiFir {
-	#[serde(flatten)]
 	feature: Feature,
 	designator: String,
 	name: String,

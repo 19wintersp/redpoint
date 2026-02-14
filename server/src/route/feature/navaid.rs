@@ -22,7 +22,6 @@ pub fn route(app: &mut ServiceConfig) {
 #[derive(Serialize, TS)]
 #[ts(export, export_to = "api.d.ts", rename = "Navaid")]
 struct ApiNavaid {
-	#[serde(flatten)]
 	feature: Feature,
 	designator: String,
 	name: Option<String>,

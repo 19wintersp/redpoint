@@ -21,7 +21,6 @@ pub fn route(app: &mut ServiceConfig) {
 #[derive(Serialize, TS)]
 #[ts(export, export_to = "api.d.ts", rename = "Airspace")]
 struct ApiAirspace {
-	#[serde(flatten)]
 	feature: Feature,
 	kind: AirspaceType,
 	designator: Option<String>,

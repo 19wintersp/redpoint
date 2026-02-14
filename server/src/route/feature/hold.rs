@@ -21,7 +21,6 @@ pub fn route(app: &mut ServiceConfig) {
 #[derive(Serialize, TS)]
 #[ts(export, export_to = "api.d.ts", rename = "Hold")]
 struct ApiHold {
-	#[serde(flatten)]
 	feature: Feature,
 	point: Feature,
 	inbound_course: f32,

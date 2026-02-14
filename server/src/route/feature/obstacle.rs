@@ -19,7 +19,6 @@ pub fn route(app: &mut ServiceConfig) {
 #[derive(Serialize, TS)]
 #[ts(export, export_to = "api.d.ts", rename = "Obstacle")]
 struct ApiObstacle {
-	#[serde(flatten)]
 	feature: Feature,
 	designator: Option<String>,
 	#[serde(rename = "type")]

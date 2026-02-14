@@ -19,7 +19,6 @@ pub fn route(app: &mut ServiceConfig) {
 #[derive(Serialize, TS)]
 #[ts(export, export_to = "api.d.ts", rename = "InstrumentPoint")]
 struct ApiInstrumentPoint {
-	#[serde(flatten)]
 	feature: Feature,
 	pub designator: String,
 	pub designated: bool,

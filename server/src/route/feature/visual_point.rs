@@ -19,7 +19,6 @@ pub fn route(app: &mut ServiceConfig) {
 #[derive(Serialize, TS)]
 #[ts(export, export_to = "api.d.ts", rename = "VisualPoint")]
 struct ApiVisualPoint {
-	#[serde(flatten)]
 	feature: Feature,
 	name: String,
 	description: Option<String>,
