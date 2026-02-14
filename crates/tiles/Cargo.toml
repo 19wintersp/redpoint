@@ -1,0 +1,25 @@
+[package]
+name = "redpoint-tiles"
+version = "0.1.0"
+license.workspace = true
+authors.workspace = true
+edition.workspace = true
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+martin-tile-utils.workspace = true
+
+[dependencies.actix-web]
+workspace = true
+default-features = false
+
+[dependencies.martin]
+workspace = true
+default-features = false
+features = ["postgres"]
+
+[dependencies.martin-core]
+workspace = true
+default-features = false

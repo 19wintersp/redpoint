@@ -12,6 +12,12 @@ use diesel_derive_composite::Composite;
 )]
 #[diesel(sql_type = PgVerticalDatum)]
 #[diesel_composite(postgres_type(name = "verticaldatum"))]
+#[cfg_attr(
+	feature = "typescript",
+	derive(serde::Serialize, ts_rs::TS),
+	serde(rename_all = "kebab-case"),
+	ts(export, export_to = "db.d.ts")
+)]
 pub enum VerticalDatum {
 	Sfc,
 	Msl,
@@ -21,6 +27,11 @@ pub enum VerticalDatum {
 
 #[derive(
 	Clone, Copy, Debug, PartialEq, Composite, FromSqlRow, AsExpression,
+)]
+#[cfg_attr(
+	feature = "typescript",
+	derive(serde::Serialize, ts_rs::TS),
+	ts(export, export_to = "db.d.ts")
 )]
 #[diesel(sql_type = sql_types::Altitude)]
 pub struct Altitude {

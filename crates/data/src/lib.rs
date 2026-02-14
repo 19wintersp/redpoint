@@ -44,7 +44,7 @@ pub async fn import<I: Importer>(
 		.await
 }
 
-#[cfg(feature = "diesel_migrations")]
+#[cfg(feature = "migrations")]
 mod migrations {
 	use diesel::migration::Result as MigrationResult;
 	use diesel::pg::Pg;
@@ -62,5 +62,5 @@ mod migrations {
 	}
 }
 
-#[cfg(feature = "diesel_migrations")]
+#[cfg(feature = "migrations")]
 pub use migrations::*;

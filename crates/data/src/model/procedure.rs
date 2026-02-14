@@ -32,6 +32,12 @@ use uuid::Uuid;
 	AsExpression,
 )]
 #[diesel(sql_type = sql_types::Proceduretype)]
+#[cfg_attr(
+	feature = "typescript",
+	derive(serde::Serialize, ts_rs::TS),
+	serde(rename_all = "kebab-case"),
+	ts(export, export_to = "db.d.ts")
+)]
 pub enum ProcedureType {
 	Approach,
 	Arrival,
@@ -52,6 +58,12 @@ pub enum ProcedureType {
 )]
 #[diesel(sql_type = sql_types::Transitiontype)]
 #[diesel_composite(rename_all = "kebab-case")]
+#[cfg_attr(
+	feature = "typescript",
+	derive(serde::Serialize, ts_rs::TS),
+	serde(rename_all = "kebab-case"),
+	ts(export, export_to = "db.d.ts")
+)]
 pub enum TransitionType {
 	Runway,
 	Common,

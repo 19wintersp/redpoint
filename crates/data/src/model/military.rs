@@ -19,6 +19,12 @@ use diesel_derive_composite::Composite;
 	AsExpression,
 )]
 #[diesel(sql_type = sql_types::Militarystatus)]
+#[cfg_attr(
+	feature = "typescript",
+	derive(serde::Serialize, ts_rs::TS),
+	serde(rename_all = "kebab-case"),
+	ts(export, export_to = "db.d.ts")
+)]
 pub enum MilitaryStatus {
 	Military,
 	Joint,

@@ -28,6 +28,12 @@ use uuid::Uuid;
 	AsExpression,
 )]
 #[diesel(sql_type = sql_types::Turndirection)]
+#[cfg_attr(
+	feature = "typescript",
+	derive(serde::Serialize, ts_rs::TS),
+	serde(rename_all = "kebab-case"),
+	ts(export, export_to = "db.d.ts")
+)]
 pub enum TurnDirection {
 	Left,
 	Right,

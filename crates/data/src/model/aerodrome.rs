@@ -1,21 +1,16 @@
-use crate::Connection;
-use crate::model::{Distance, MilitaryStatus, Source};
-use crate::schema::{aerodrome, runway, sql_types};
-
 use diesel::deserialize::FromSqlRow;
 use diesel::expression::AsExpression;
 use diesel::pg::Pg;
 use diesel::prelude::*;
-
 use diesel_async::RunQueryDsl;
-
 use diesel_derive_composite::Composite;
-
 use postgis_diesel::types::{LineString, Point};
-
 use tracing::instrument;
-
 use uuid::Uuid;
+
+use crate::Connection;
+use crate::model::{Distance, MilitaryStatus, Source};
+use crate::schema::{aerodrome, runway, sql_types};
 
 #[derive(
 	Clone,
@@ -30,6 +25,12 @@ use uuid::Uuid;
 	AsExpression,
 )]
 #[diesel(sql_type = sql_types::Aerodrometype)]
+#[cfg_attr(
+	feature = "typescript",
+	derive(serde::Serialize, ts_rs::TS),
+	serde(rename_all = "kebab-case"),
+	ts(export, export_to = "db.d.ts")
+)]
 pub enum AerodromeType {
 	Ad,
 	Ah,

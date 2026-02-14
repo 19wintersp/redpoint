@@ -30,6 +30,12 @@ use uuid::Uuid;
 	AsExpression,
 )]
 #[diesel(sql_type = sql_types::Airspacetype)]
+#[cfg_attr(
+	feature = "typescript",
+	derive(serde::Serialize, ts_rs::TS),
+	serde(rename_all = "kebab-case"),
+	ts(export, export_to = "db.d.ts")
+)]
 pub enum AirspaceType {
 	Fir,
 	Uir,
@@ -79,6 +85,12 @@ pub enum AirspaceType {
 	AsExpression,
 )]
 #[diesel(sql_type = sql_types::Airspaceclass)]
+#[cfg_attr(
+	feature = "typescript",
+	derive(serde::Serialize, ts_rs::TS),
+	serde(rename_all = "kebab-case"),
+	ts(export, export_to = "db.d.ts")
+)]
 pub enum AirspaceClass {
 	A,
 	B,

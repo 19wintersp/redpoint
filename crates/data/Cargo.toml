@@ -25,3 +25,16 @@ features = ["postgres"]
 [dependencies.diesel_migrations]
 workspace = true
 optional = true
+
+[dependencies.serde]
+workspace = true
+features = ["derive"]
+optional = true
+
+[dependencies.ts-rs]
+workspace = true
+optional = true
+
+[features]
+migrations = ["dep:diesel_migrations"]
+typescript = ["dep:serde", "dep:ts-rs"]

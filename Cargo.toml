@@ -4,10 +4,14 @@ members = [
 	"crates/aixm/",
 	"crates/aixm-schema/",
 	"crates/data/",
-	"crates/meteo",
+	"crates/meteo/",
+	"crates/nats/",
+	"crates/tiles/",
 	"crates/xsd/",
 	"crates/xsd-build/",
+	"server/",
 ]
+default-members = ["server/"]
 
 [workspace.package]
 authors = ["Patrick Winters <19wintersp@gmail.com>"]
@@ -21,14 +25,27 @@ rust-version = "1.91"
 redpoint-aixm.path = "crates/aixm/"
 redpoint-aixm-schema.path = "crates/aixm-schema/"
 redpoint-data.path = "crates/data/"
-redpoint-meteo.path = "crates/meteo"
+redpoint-meteo.path = "crates/meteo/"
+redpoint-nats.path = "crates/nats/"
+redpoint-tiles.path = "crates/tiles/"
 redpoint-xsd.path = "crates/xsd/"
 redpoint-xsd-build.path = "crates/xsd-build/"
+actix-files = "0.6"
+actix-multipart = "0.7"
+actix-web = { version = "4.12", default-features = false }
 anyhow = "1.0"
+calamine = "0.32"
+config = "0.15"
+csv-core = "0.1"
+deadpool = "0.12"
 diesel = "2.3"
 diesel-async = "0.7"
 diesel-derive-composite = "0.1"
+diesel_migrations = "2.3"
 heck = "0.5"
+martin = { version = "1.3", default-features = false }
+martin-core = { version = "0.2", default-features = false }
+martin-tile-utils = "0.6"
 postgis_diesel = "3.1"
 prettyplease = "0.2"
 proc-macro2 = "1.0"
@@ -41,5 +58,8 @@ syn = "2.0"
 thiserror = "2.0"
 time = "0.3"
 tokio = "1.49"
+tokio-cron-scheduler = "0.15"
 tracing = "0.1"
+tracing-subscriber = "0.3"
+ts-rs = "12.0"
 uuid = "1.19"

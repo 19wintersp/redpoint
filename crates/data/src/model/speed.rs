@@ -13,6 +13,12 @@ use diesel_derive_composite::Composite;
 )]
 #[diesel(sql_type = PgSpeedUnit)]
 #[diesel_composite(postgres_type(name = "speedunit"))]
+#[cfg_attr(
+	feature = "typescript",
+	derive(serde::Serialize, ts_rs::TS),
+	serde(rename_all = "kebab-case"),
+	ts(export, export_to = "db.d.ts")
+)]
 pub enum SpeedUnit {
 	Knot,
 	Mach,
@@ -22,6 +28,11 @@ pub enum SpeedUnit {
 	Clone, Copy, Debug, PartialEq, Composite, FromSqlRow, AsExpression,
 )]
 #[diesel(sql_type = sql_types::Speed)]
+#[cfg_attr(
+	feature = "typescript",
+	derive(serde::Serialize, ts_rs::TS),
+	ts(export, export_to = "db.d.ts")
+)]
 pub struct Speed {
 	#[diesel_composite(sql_type = Float)]
 	pub value: f32,
