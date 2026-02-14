@@ -9,6 +9,7 @@ mod worker;
 
 use std::sync::Arc;
 
+use actix_cors::Cors;
 use actix_multipart::form::MultipartFormConfig;
 use actix_web::web::Data;
 use actix_web::{App, HttpServer};
@@ -33,11 +34,18 @@ async fn main() -> Result<()> {
 	cron::register(state.clone()).await?;
 
 	let multipart = multipart_config(&config);
+	let cors_allow_origin = config.server.cors.allow_origin;
 
 	let mut server = HttpServer::new(move || {
+		let mut cors = Cors::default();
+		for origin in &cors_allow_origin {
+			cors = cors.allowed_origin(origin);
+		}
+
 		App::new()
 			.app_data(Data::from(state.clone()))
 			.app_data(multipart.clone())
+			.wrap(cors)
 			.configure(route::route)
 	});
 

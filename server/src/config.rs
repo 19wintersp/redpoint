@@ -33,6 +33,7 @@ impl AppConfig {
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct ServerConfig {
 	pub bind: SocketAddr,
+	pub cors: ServerCorsConfig,
 	pub upload_limit: Option<usize>,
 	pub worker_count: Option<NonZeroUsize>,
 	pub tile_cache_size: Option<u64>,
@@ -42,9 +43,27 @@ impl Default for ServerConfig {
 	fn default() -> Self {
 		Self {
 			bind: (Ipv4Addr::LOCALHOST, 6606).into(),
+			cors: ServerCorsConfig::default(),
 			upload_limit: None,
 			worker_count: None,
 			tile_cache_size: None,
+		}
+	}
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+pub struct ServerCorsConfig {
+	pub allow_origin: Vec<String>,
+}
+
+impl Default for ServerCorsConfig {
+	fn default() -> Self {
+		ServerCorsConfig {
+			// allow requests from Vite dev server URL if server is in debug mode
+			#[cfg(debug_assertions)]
+			allow_origin: vec!["http://localhost:5173".into()],
+			#[cfg(not(debug_assertions))]
+			allow_origin: Vec::new(),
 		}
 	}
 }

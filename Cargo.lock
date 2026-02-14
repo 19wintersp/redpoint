@@ -2899,6 +2899,7 @@ dependencies = [
 name = "redpoint"
 version = "0.1.0"
 dependencies = [
+ "actix-cors",
  "actix-files",
  "actix-multipart",
  "actix-web",

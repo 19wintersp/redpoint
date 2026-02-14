@@ -13,6 +13,7 @@ redpoint-aixm.workspace = true
 redpoint-meteo.workspace = true
 redpoint-nats.workspace = true
 redpoint-tiles.workspace = true
+actix-cors.workspace = true
 actix-files.workspace = true
 actix-multipart.workspace = true
 anyhow.workspace = true
