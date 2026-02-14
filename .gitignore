@@ -1,6 +1,14 @@
+/build/
+/dist/
+/node_modules/
 /target/
 /tmp/
 
 .env
+/config.toml
 
+.vscode
 *.code-workspace
+
+logs/
+*.log
