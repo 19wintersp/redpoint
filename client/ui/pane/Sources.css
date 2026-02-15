@@ -1,0 +1,37 @@
+.pane-sources {
+	display: grid;
+	grid-template-columns: 1fr auto auto;
+	align-items: center;
+	gap: 8px;
+}
+
+.pane-sources .pane-sources-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	text-wrap: nowrap;
+}
+
+.pane-sources button, .pane-sources-new button {
+	background: none;
+	border: none;
+	padding: 0;
+	margin: 0;
+}
+
+.pane-sources-new {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.pane-sources-new-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.pane-sources-new label {
+	display: grid;
+	grid-template-columns: 96px 1fr;
+	align-items: center;
+}

@@ -13,6 +13,8 @@
 	"dependencies": {
 		"@fluent/bundle": "^0.19.1",
 		"@fluent/langneg": "^0.7.0",
+		"maplibre-gl": "^5.18.0",
+		"remixicon": "^4.9.1",
 		"solid-js": "^1.9.11"
 	},
 	"devDependencies": {

@@ -1,0 +1,42 @@
+.app-column-container {
+	width: 320px;
+	max-height: 100vh;
+	margin: 0px 16px;
+
+	position: fixed;
+	top: 0;
+
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+
+.app-column {
+	margin: 16px 0px;
+
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+#app-left {
+	left: 0;
+}
+
+#app-right {
+	right: 48px;
+}
+
+#app-toolbar {
+	width: 48px;
+	height: 100vh;
+
+	position: fixed;
+	top: 0px;
+	right: 0px;
+}
+
+#app-map-controls {
+	position: fixed;
+	bottom: 16px;
+	left: 16px;
+}

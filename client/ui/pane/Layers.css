@@ -1,0 +1,54 @@
+.pane-layers {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.pane-layers input {
+	display: none;
+}
+
+.pane-layers input + * {
+	display: block;
+	text-indent: calc(0.5em + 20px) hanging;
+}
+
+.pane-layers input + ::before {
+	content: "\00EB7F";
+
+	font-size: 16px;
+	font-family: "remixicon", sans-serif;
+	margin-right: 0.5em;
+	cursor: pointer;
+}
+
+.pane-layers input:checked + ::before {
+	content: "\00EB82";
+}
+
+.pane-layers label:hover input + ::before {
+	opacity: 0.8;
+}
+
+.pane-layers-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.pane-layers-hidden {
+	opacity: 1;
+	transition: opacity 100ms ease;
+}
+
+.pane-layers-hidden.transparent {
+	opacity: 0;
+}
+
+.pane-layers-hidden-legend {
+	margin-top: 0.5em;
+
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+}
