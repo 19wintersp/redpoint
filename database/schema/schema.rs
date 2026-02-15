@@ -103,7 +103,7 @@ diesel::table! {
         id -> Uuid,
         #[sql_name = "type"]
         type_ -> Airspacetype,
-        #[max_length = 10]
+        #[max_length = 32]
         designator -> Nullable<Varchar>,
         name -> Nullable<Text>,
         military -> Nullable<Militarystatus>,
