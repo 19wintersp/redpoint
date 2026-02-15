@@ -9,7 +9,10 @@ use martin_core::config::OptOneMany;
 use martin_tile_utils::TileCoord;
 
 const DEFAULT_SRID: i32 = 4326;
-static SOURCES: &str = "";
+static SOURCES: &str = concat!(
+	"aerodrome,airspace,fir,instrumentpoint,navaidsystem,obstacle,",
+	"routesegmentview,runway,sigmet,visualpoint",
+);
 
 #[derive(Debug, Clone)]
 pub struct TileServerConfig {
