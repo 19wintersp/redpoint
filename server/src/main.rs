@@ -37,7 +37,8 @@ async fn main() -> Result<()> {
 	let cors_allow_origin = config.server.cors.allow_origin;
 
 	let mut server = HttpServer::new(move || {
-		let mut cors = Cors::default();
+		let mut cors = Cors::default()
+			.allow_any_method();
 		for origin in &cors_allow_origin {
 			cors = cors.allowed_origin(origin);
 		}
