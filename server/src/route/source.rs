@@ -74,6 +74,7 @@ async fn create(
 	MultipartForm(form): MultipartForm<CreateForm>,
 ) -> Result<impl Responder> {
 	let mut conn = data.database().await.log_err()?;
+	let data_copy = data.clone();
 
 	let id = data
 		.worker
@@ -98,6 +99,8 @@ async fn create(
 				},
 			}
 
+			data_copy.tiles.invalidate_cache();
+
 			Ok(())
 		})
 		.await
@@ -116,6 +119,8 @@ async fn delete(data: Data<State>, path: Path<Uuid>) -> Result<impl Responder> {
 			.get_results::<Uuid>(data.database().await.log_err()?.as_mut())
 			.await
 			.log_err()?;
+
+	data.tiles.invalidate_cache();
 
 	Ok((
 		"",
