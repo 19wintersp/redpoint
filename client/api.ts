@@ -1,6 +1,6 @@
 import type * as api from "redpoint/api";
 
-export const BASE_URL = import.meta.env.VITE_REDPOINT_BASE_URL ?? "/";
+export const BASE_URL = import.meta.env.VITE_REDPOINT_BASE_URL ?? `${location.origin}/`;
 
 // feature
 
